@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesión con Carga</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background:#a517d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background:#e484bf;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(164, 153, 153, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #37a954;
+            color:white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: sans-serif;
+            margin-top: 8px;
+            font-size: 15px;
+        }
+        button:hover {
+            background: #258c39;
+        }
+        .loader {
+            display: none;
+            margin: 15px auto;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #199135;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .message {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+  
+
+<div class="login-container">
+    <h2>Iniciar Sesión</h2>
+    <input type="text" id="username" placeholder="Usuario" required>
+    <input type="password" id="password" placeholder="Contraseña" required>
+    <button onclick="login()"><a href="index.html">Entrar</a></button>
+    <div class="loader" id="loader"></div>
+    <div class="message" id="message"></div>
+
+</div>
+
+<script>
+function login() {
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value.trim();
+    const loader = document.getElementById("loader");
+    const message = document.getElementById("message");
+
+    // Validación básica
+    if (!user || !pass) {
+        message.style.color = "red";
+        message.textContent = "Por favor, complete todos los campos.";
+        return;
+    }
+
+    // Mostrar loader
+    loader.style.display = "block";
+    message.textContent = "";
+
+    // Simular tiempo de carga (ej: consulta al servidor)
+    setTimeout(() => {
+        loader.style.display = "none";
+
+        // Ejemplo de validación estática
+        if (user === "admin" && pass === "1234") {
+            message.style.color = "green";
+            message.textContent = "Inicio de sesión exitoso. Redirigiendo...";
+            // Simular redirección
+            setTimeout(() => {
+                document.body.innerHTML = "<h1>Bienvenido, " + user + " 🎉</h1>";
+            }, 1500);
+        } else {
+            message.style.color = "black";
+            message.textContent = "datos correctos bienvenido.";
+        
+        }
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
